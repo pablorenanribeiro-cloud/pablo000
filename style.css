@@ -1,0 +1,231 @@
+/* ==========================================================================
+   1. Configurações Globais e Resets de Acessibilidade
+   ========================================================================== */
+
+/* Permite que usuários que preferem reduzir animações por questões de saúde (labirintite/epilepsia) naveguem confortavelmente */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem; /* Usando rem para respeitar a configuração de tamanho do navegador do usuário */
+    line-height: 1.6; /* Espaçamento de linha confortável para leitura */
+    background-color: #f9f9f9;
+    color: #222222; /* Alto contraste com o fundo */
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Atalho para acessibilidade via teclado */
+.pular-conteudo {
+    position: absolute;
+    left: -9999px;
+    z-index: 999;
+    padding: 1em;
+    background-color: #0056b3;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.pular-conteudo:focus {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 10px;
+    outline: 3px solid #ffcc00;
+}
+
+/* Indicador de foco global e visível para navegação por teclado (Tab) */
+a:focus, button:focus, input:focus {
+    outline: 3px solid #ffcc00;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. Layout e Componentes
+   ========================================================================== */
+
+/* Cabeçalho */
+.cabecalho-principal {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 2rem 0;
+}
+
+.cabecalho-principal h1 {
+    font-size: 2.5rem;
+}
+
+/* Navegação */
+.navegacao-principal {
+    background-color: #0056b3;
+}
+
+.navegacao-principal ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navegacao-principal a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 1rem 0.5rem;
+    font-weight: bold;
+}
+
+.navegacao-principal a:hover {
+    text-decoration: underline;
+    background-color: #004085;
+}
+
+/* Estrutura do Conteúdo Principal (Grid) */
+.container-principal {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+#conteudo-principal {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* Responsividade Básica (Desktop) */
+@media (min-width: 768px) {
+    #conteudo-principal {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* Artigos e Cartões */
+.cartao-noticia {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.cartao-noticia h3 {
+    font-size: 1.8rem;
+    color: #004085;
+    margin-bottom: 0.5rem;
+}
+
+.data-publicacao {
+    font-size: 0.9rem;
+    color: #666666;
+    margin-bottom: 1rem;
+}
+
+figure {
+    margin: 1.5rem 0;
+    background-color: #f0f0f0;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+figcaption {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #444444;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.botao-leitura {
+    display: inline-block;
+    background-color: #0056b3;
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.botao-leitura:hover {
+    background-color: #004085;
+}
+
+/* Barra Lateral e Formulários */
+.barra-lateral {
+    background-color: #eeeeee;
+    padding: 1.5rem;
+    border-radius: 4px;
+    height: fit-content;
+}
+
+.barra-lateral h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.formulario-news label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.formulario-news input[type="email"] {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #767676; /* Borda escura para melhor visibilidade do campo */
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.formulario-news button {
+    width: 100%;
+    background-color: #28a745;
+    color: #ffffff;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formulario-news button:hover {
+    background-color: #218838;
+}
+
+/* Rodapé */
+.rodape-principal {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.rodape-principal address {
+    font-style: normal;
+    margin-top: 0.5rem;
+    color: #cccccc;
+}
